@@ -13,7 +13,7 @@ FROM openjdk:17-jdk-slim
 
 WORKDIR /app
 
-COPY build/libs/github_api-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=builder build/libs/github_api-0.0.1-SNAPSHOT.jar app.jar
 
 EXPOSE 8080
 
