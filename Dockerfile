@@ -1,14 +1,21 @@
-# Użyj obrazu JDK jako bazy
-FROM openjdk:17-jdk-slim
+#Step1
+FROM openjdk:17-jdk-slim AS builder
 
-# Katalog roboczy w kontenerze
 WORKDIR /app
 
-# Skopiuj plik JAR do kontenera
+COPY . .
+
+RUN ./gradlew build
+
+
+#Step2
+FROM openjdk:17-jdk-slim
+
+WORKDIR /app
+
 COPY build/libs/github_api-0.0.1-SNAPSHOT.jar app.jar
 
-# Otwórz port 8080
 EXPOSE 8080
 
-# Komenda startowa kontenera
+#Start the app
 ENTRYPOINT ["java", "-jar", "app.jar"]
